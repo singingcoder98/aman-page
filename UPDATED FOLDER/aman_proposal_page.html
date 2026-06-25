@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Special Question ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(-45deg,#ff758c,#ff7eb3,#ff4d6d,#ff85a1);
+    background-size:400% 400%;
+    animation:bg 12s ease infinite;
+    color:white;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.container{
+    position:relative;
+    width:90%;
+    max-width:850px;
+    min-height:600px;
+    padding:40px;
+    text-align:center;
+
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,.25);
+    border-radius:30px;
+
+    box-shadow:0 20px 60px rgba(0,0,0,.25);
+}
+
+.container{
+    overflow:hidden;
+}
+
+h1{
+    font-size:3rem;
+    margin-bottom:20px;
+}
+
+#message{
+    font-size:1.3rem;
+    line-height:1.8;
+    min-height:140px;
+    margin-bottom:50px;
+}
+
+button{
+    border:none;
+    border-radius:50px;
+    padding:15px 35px;
+    font-size:1.1rem;
+    cursor:pointer;
+}
+
+#yesBtn{
+    background:linear-gradient(135deg,#ff3366,#ff6b81);
+    color:white;
+    font-weight:bold;
+    box-shadow:0 10px 30px rgba(255,51,102,.5);
+    animation:pulse 1.5s infinite;
+}
+
+#yesBtn:hover{
+    transform:scale(1.08);
+}
+
+#noBtn{
+    position:absolute;
+    left:65%;
+    top:320px;
+    background:#333;
+    color:white;
+    z-index:1000;
+}
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.08);}
+    100%{transform:scale(1);}
+}
+
+#tease{
+    margin-top:40px;
+    min-height:30px;
+    font-size:1.1rem;
+}
+
+#final{
+    display:none;
+    text-align:center;
+}
+
+#final h1{
+    font-size:3rem;
+}
+
+#final p{
+    font-size:1.3rem;
+    line-height:1.8;
+}
+
+.heart{
+    position:absolute;
+    animation:float 8s linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh) scale(0);
+    }
+    to{
+        transform:translateY(-100px) scale(1.5);
+    }
+}
+
+.confetti{
+    position:absolute;
+    width:10px;
+    height:10px;
+    animation:fall 4s linear forwards;
+}
+
+@keyframes fall{
+    from{
+        transform:translateY(-100px) rotate(0deg);
+    }
+    to{
+        transform:translateY(110vh) rotate(720deg);
+    }
+}
+
+@media(max-width:768px){
+
+    .container{
+        width:95%;
+        min-height:80vh;
+        padding:20px;
+    }
+
+
+    h1{
+        font-size:2rem;
+    }
+
+    #message{
+        font-size:1rem;
+        min-height:180px;
+    }
+
+    button{
+        font-size:1rem;
+        padding:12px 24px;
+    }
+
+    #noBtn{
+        top:380px;
+    }
+
+    #final h1{
+        font-size:2rem;
+    }
+
+    #final p{
+        font-size:1rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="main" class="container">
+
+    <h1>❤️ Dear XYZ ❤️</h1>
+
+    <div id="message"></div>
+
+    <button id="yesBtn">💍 YES, I WILL 💍</button>
+    <button id="noBtn">🙈 NO</button>
+
+    <div id="tease"></div>
+
+</div>
+
+<div id="final" class="container">
+
+    <h1>💍 SHE SAID YES 💍</h1>
+
+    <h2>❤️ Aman & XYZ ❤️</h2>
+
+    <br>
+
+    <p>
+        And just like that... ❤️
+        <br><br>
+
+        Two souls,
+        <br>
+        One promise,
+        <br>
+        One beautiful forever.
+    </p>
+
+    <br>
+
+    <h2>✨ Forever Starts Today ✨</h2>
+
+</div>
+
+<script>
+
+const text =
+"From the moment I met you, life became more beautiful. Every smile, every conversation, every memory with you became a part of my heart. Today I have just one question... ❤️ Will you be mine forever?";
+
+let i = 0;
+
+function typeWriter(){
+    if(i < text.length){
+        document.getElementById("message").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter,40);
+    }
+}
+
+typeWriter();
+
+const noBtn = document.getElementById("noBtn");
+const container = document.querySelector(".container");
+
+const messages = [
+    "Think again ❤️",
+    "Nice try 😂",
+    "You can't catch me 😜",
+    "Love wins ❤️",
+    "Come on XYZ 😍",
+    "That's not an option 🤭"
+];
+function moveNoButton(){
+
+    const rect = container.getBoundingClientRect();
+
+    const buttonWidth = noBtn.offsetWidth;
+    const buttonHeight = noBtn.offsetHeight;
+
+    const minX = 20;
+    const minY = 150;
+
+    const maxX = rect.width - buttonWidth - 40;
+    const maxY = rect.height - buttonHeight - 40;
+
+    const x = Math.floor(Math.random() * (maxX - minX)) + minX;
+    const y = Math.floor(Math.random() * (maxY - minY)) + minY;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    document.getElementById("tease").innerText =
+        messages[Math.floor(Math.random() * messages.length)];
+}
+
+
+noBtn.addEventListener("mouseenter", moveNoButton);
+
+noBtn.addEventListener("touchstart", function(e){
+    e.preventDefault();
+    moveNoButton();
+});
+
+document.getElementById("yesBtn").addEventListener("click",()=>{
+
+    document.getElementById("main").style.display="none";
+    document.getElementById("final").style.display="block";
+
+    createConfetti();
+});
+
+function createConfetti(){
+
+    for(let i=0;i<300;i++){
+
+        const conf=document.createElement("div");
+
+        conf.classList.add("confetti");
+
+        conf.style.left=Math.random()*window.innerWidth+"px";
+
+        conf.style.background=
+        `hsl(${Math.random()*360},100%,50%)`;
+
+        document.body.appendChild(conf);
+    }
+}
+
+function createHeart(){
+
+    const heart=document.createElement("div");
+
+    heart.classList.add("heart");
+
+    heart.innerHTML="❤️";
+
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*20+20)+"px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },8000);
+}
+
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>
+```
